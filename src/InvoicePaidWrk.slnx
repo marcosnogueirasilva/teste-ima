@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InvoicePaidWrk.Service/InvoicePaidWrk.Service.csproj" />
+  <Project Path="InvoicePaidWrk.UnitTest/InvoicePaidWrk.UnitTest.csproj" />
+</Solution>

@@ -1,0 +1,37 @@
+name: Pipeline
+run-name: 'Pipeline - Execucao #${{github.run_number}} - ${{github.run_attempt}}'
+on: workflow_dispatch
+
+permissions:
+    actions: write
+    contents: read
+    pull-requests: read
+    security-events: write
+    
+jobs:
+  build:
+    name: Build
+    secrets: inherit
+    uses: hdi-devops/gha-shared-workflows/.github/workflows/base-wf-build-dotnet.yml@sonardotnet
+    with:
+      deployment-type: kubernetes
+      working-directory: ./src
+
+  docker:
+        name: Build Image
+        needs: build
+        secrets: inherit
+        uses: hdi-devops/gha-shared-workflows/.github/workflows/base-wf-docker-ecr.yml@sonardotnet
+        with:
+            build-result: ${{ needs.build.outputs['build-result'] }}
+            working-directory: ./src
+            build-language: dotnet
+
+  deploy-on-workload-accounts:
+      name: Deploy on Workload Accounts
+      needs: docker
+      secrets: inherit
+      uses: hdi-devops/gha-shared-workflows/.github/workflows/base-wf-deploy-eks-helm-on-workload-accounts.yml@main
+      with:
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+          build-result: ${{ needs.docker.outputs['build-result'] }}

@@ -1,0 +1,10 @@
+env:
+  plain:
+    ASPNETCORE_ENVIRONMENT: PRD
+    DOTNET_ENVIRONMENT: PRD
+  fromSecret: 
+    - envName: DatabaseOptions__ConnectionStrings
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: CONNECTIONSTRING
+ingress:
+  enabled: false

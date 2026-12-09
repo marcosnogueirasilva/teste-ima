@@ -1,0 +1,23 @@
+using Amazon.SQS;
+using Amazon.SQS.Model;
+using Microsoft.Extensions.Options;
+
+namespace InvoicePaidWrk.Service.Services;
+
+public class AwsSqsClient(ILogger logger, IOptions<AwsSqsSettings> awsSettings, IAmazonSQS amazonSQS) : IAwsSqsClient
+{
+    private readonly AwsSqsSettings awsSettings = awsSettings.Value;
+
+    public async Task EnviarMensagem<T>(T body, CancellationToken cancellationToken)
+    {
+        var request = new SendMessageRequest
+        {
+            QueueUrl = $"{awsSettings.QueueUrl}{awsSettings.QueueName}",
+            MessageBody = JsonSerializer.Serialize(body, JsonSerializerOptions.Web)
+        };
+
+        logger.Trace("Send Message Async: {Request}", JsonSerializer.Serialize(request));
+
+        await amazonSQS.SendMessageAsync(request, cancellationToken);
+    }
+}
