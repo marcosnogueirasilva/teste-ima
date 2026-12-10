@@ -1,3 +1,4 @@
+using Amazon.SecurityToken;
 using Amazon.SQS;
 using NLog;
 using NLog.Config;
@@ -12,6 +13,7 @@ public static class ServiceExtensions
     {
         AddConfiguration(builder.Services, builder.Configuration);
         builder.Services.AddAWSService<IAmazonSQS>();
+        builder.Services.AddAWSService<IAmazonSecurityTokenService>(); // needed for IRSA web identity credentials
 
         builder.Services.AddHostedService<InvoicePaidWorker>();
         builder.Services.AddTransient<IAwsSqsClient, AwsSqsClient>();
