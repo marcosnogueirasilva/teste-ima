@@ -7,7 +7,7 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
 {
     private const string UserCode = "INVOICEPAID_WRK";
 
-    private const string QueryNotasPendentes = """
+    private const string PendingSql = """
         SELECT MOVV_SNSE_CLIO_COD, MOVV_SNSE_COD, MOVV_COD, MOVV_CLIO_COD,
                NTFP_NUM, NTFP_NUM_SRI,
                CASE WHEN NTFP_VAL_MOB > 0 THEN 'SERVICO' ELSE 'PRODUTO' END,
@@ -27,14 +27,25 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
            AND (VNSP_IND_EVO_RTR_BNC IS NULL OR VNSP_IND_EVO_RTR_BNC = 'N')
         """;
 
-    private const string QueryMarcarEnviado = "";
+    private const string MarkSentSql = """
+        MERGE INTO VIN_NTF_STS_PGM t
+        USING (SELECT :clio AS clio, :snse AS snse, :movv AS movv, :usr AS usr FROM dual) k
+           ON (t.VNSP_MOVV_SNSE_CLIO_COD = k.clio AND t.VNSP_MOVV_SNSE_COD = k.snse AND t.VNSP_MOVV_COD = k.movv)
+         WHEN MATCHED THEN UPDATE SET
+              t.VNSP_IND_EVO_RTR_BNC = 'S', t.VNSP_DAT_EVO_RTR_BNC = SYSDATE,
+              t.VNSP_TMS_ATL = SYSDATE, t.VNSP_USR_COD_MNT = k.usr
+         WHEN NOT MATCHED THEN INSERT
+              (VNSP_MOVV_SNSE_CLIO_COD, VNSP_MOVV_SNSE_COD, VNSP_MOVV_COD,
+               VNSP_IND_EVO_RTR_BNC, VNSP_DAT_EVO_RTR_BNC, VNSP_TMS_ATL, VNSP_USR_COD_MNT)
+              VALUES (k.clio, k.snse, k.movv, 'S', SYSDATE, SYSDATE, k.usr)
+        """;
 
     public async Task<List<PaidInvoice>> BuscarPendentes(OraDatabase database, CancellationToken cancellationToken)
     {
         await using var connection = new OracleConnection(database.ConnectionString);
         await connection.OpenAsync(cancellationToken);
 
-        await using var command = new OracleCommand(QueryNotasPendentes, connection) { BindByName = true };
+        await using var command = new OracleCommand(PendingSql, connection) { BindByName = true };
         command.Parameters.Add("hours", options.Value.LookbackHours);
 
         var invoices = new List<PaidInvoice>();
@@ -59,7 +70,11 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
         await using var connection = new OracleConnection(database.ConnectionString);
         await connection.OpenAsync(cancellationToken);
 
-        await using var command = new OracleCommand(QueryMarcarEnviado, connection) { BindByName = true };
+        await using var command = new OracleCommand(MarkSentSql, connection) { BindByName = true };
+        command.Parameters.Add("clio", invoice.MovvSnseClioCod);
+        command.Parameters.Add("snse", invoice.MovvSnseCod);
+        command.Parameters.Add("movv", invoice.MovvCod);
+        command.Parameters.Add("usr", UserCode);
 
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
