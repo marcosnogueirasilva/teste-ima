@@ -10,7 +10,7 @@ public class InvoicePaidWorker(ILogger logger, IOptions<WorkerSettings> workerSe
     {
         while (!stoppingToken.IsCancellationRequested)
         {
-            logger.Trace("InvoicePaid Worker running at: {Date}", DateTimeOffset.Now);
+            logger.Trace("InvoicePaid Worker em execução às: {Date}", DateTimeOffset.Now);
 
             await manager.Processar(stoppingToken);
 

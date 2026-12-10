@@ -16,7 +16,7 @@ public class AwsSqsClient(ILogger logger, IOptions<AwsSqsSettings> awsSettings, 
             MessageBody = JsonSerializer.Serialize(body, JsonSerializerOptions.Web)
         };
 
-        logger.Trace("Send Message Async: {Request}", JsonSerializer.Serialize(request));
+        logger.Trace("Enviando mensagem ao SQS: {Request}", JsonSerializer.Serialize(request));
 
         await amazonSQS.Value.SendMessageAsync(request, cancellationToken);
     }
