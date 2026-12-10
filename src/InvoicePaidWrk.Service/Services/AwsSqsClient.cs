@@ -4,7 +4,7 @@ using Microsoft.Extensions.Options;
 
 namespace InvoicePaidWrk.Service.Services;
 
-public class AwsSqsClient(ILogger logger, IOptions<AwsSqsSettings> awsSettings, IAmazonSQS amazonSQS) : IAwsSqsClient
+public class AwsSqsClient(ILogger logger, IOptions<AwsSqsSettings> awsSettings, Lazy<IAmazonSQS> amazonSQS) : IAwsSqsClient
 {
     private readonly AwsSqsSettings awsSettings = awsSettings.Value;
 
@@ -18,6 +18,6 @@ public class AwsSqsClient(ILogger logger, IOptions<AwsSqsSettings> awsSettings, 
 
         logger.Trace("Send Message Async: {Request}", JsonSerializer.Serialize(request));
 
-        await amazonSQS.SendMessageAsync(request, cancellationToken);
+        await amazonSQS.Value.SendMessageAsync(request, cancellationToken);
     }
 }

@@ -14,6 +14,8 @@ public static class ServiceExtensions
         AddConfiguration(builder.Services, builder.Configuration);
         builder.Services.AddAWSService<IAmazonSQS>();
         builder.Services.AddAWSService<IAmazonSecurityTokenService>(); // needed for IRSA web identity credentials
+        // SDK resolves credentials when the client is built; lazy lets the DB query run locally without AWS creds
+        builder.Services.AddTransient(sp => new Lazy<IAmazonSQS>(() => sp.GetRequiredService<IAmazonSQS>()));
 
         builder.Services.AddHostedService<InvoicePaidWorker>();
         builder.Services.AddTransient<IAwsSqsClient, AwsSqsClient>();
