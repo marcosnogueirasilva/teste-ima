@@ -1,0 +1,7 @@
+# Um bloco por alias, com o mesmo nome usado em "Data Source=" nos secrets. Exemplo:
+#
+# ORA56ACT =
+#   (DESCRIPTION =
+#     (ADDRESS = (PROTOCOL = TCP)(HOST = host-da-base)(PORT = 1521))
+#     (CONNECT_DATA = (SERVICE_NAME = nome_do_servico))
+#   )

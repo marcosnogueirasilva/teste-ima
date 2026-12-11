@@ -28,9 +28,8 @@ public static class ServiceExtensions
         services.Configure<DatabaseOptions>(configuration.GetRequiredConfig<DatabaseOptions>(nameof(DatabaseOptions)).configurationSection);
         services.Configure<AwsSqsSettings>(configuration.GetRequiredConfig<AwsSqsSettings>(nameof(AwsSqsSettings)).configurationSection);
 
-        var databaseOptions = configuration.GetRequiredConfig<DatabaseOptions>(nameof(DatabaseOptions)).config;
-        if (!string.IsNullOrWhiteSpace(databaseOptions.TnsAdmin))
-            OracleConfiguration.TnsAdmin = databaseOptions.TnsAdmin;
+        // tnsnames.ora is shipped inside the image (tns/ folder copied on publish)
+        OracleConfiguration.TnsAdmin = Path.Combine(AppContext.BaseDirectory, "tns");
 
         var config = new LoggingConfiguration();
         config.AddRule(NLog.LogLevel.Trace, NLog.LogLevel.Fatal, new ConsoleTarget());
