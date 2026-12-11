@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using Oracle.ManagedDataAccess.Client;
 
 namespace InvoicePaidWrk.Service.Manager;
 
@@ -7,17 +8,16 @@ public class InvoicePaidManager(ILogger logger, IInvoicePaidRepository repositor
     public async Task Processar(CancellationToken cancellationToken)
     {
         var totalEnviadas = 0;
-        var totalFalhas = 0;
 
         foreach (var (name, connectionString) in options.Value.ConnectionStrings)
         {
             var database = new OraDatabase(name, connectionString);
             try
             {
+                logger.Trace("TNS: {Tns} ", OracleConfiguration.TnsAdmin);
+
                 var invoices = await repository.BuscarPendentes(database, cancellationToken);
                 logger.Trace("{Ora}: {Count} notas pendentes", database.Name, invoices.Count);
-
-                var enviadas = 0;
 
                 foreach (var invoice in invoices)
                 {
@@ -25,7 +25,7 @@ public class InvoicePaidManager(ILogger logger, IInvoicePaidRepository repositor
                     {
                         await awsSqsClient.EnviarMensagem(InvoiceBankReturnMessage.DeNota(invoice), cancellationToken);
                         await repository.MarcarEnviada(database, invoice, cancellationToken);
-                        enviadas++;
+                        totalEnviadas++;
                     }
                     catch (Exception ex) when (ex is not OperationCanceledException)
                     {
@@ -33,17 +33,12 @@ public class InvoicePaidManager(ILogger logger, IInvoicePaidRepository repositor
                     }
                 }
 
-                var falhas = invoices.Count - enviadas;
-                totalEnviadas += enviadas;
-                totalFalhas += falhas;
-                logger.Info("{Ora}: {Enviadas} de {Total} notas enviadas ({Falhas} com falha)", database.Name, enviadas, invoices.Count, falhas);
+                logger.Info("{Ora}: {Enviadas} de {Total} notas enviadas", database.Name, totalEnviadas, invoices.Count);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 logger.Error(ex, "{Ora}: erro ao ler as notas pagas", database.Name);
             }
         }
-
-        logger.Info("Processamento finalizado: {Enviadas} notas enviadas, {Falhas} com falha", totalEnviadas, totalFalhas);
     }
 }

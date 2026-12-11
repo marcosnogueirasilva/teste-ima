@@ -7,27 +7,32 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
 {
     private const string UserCode = "INVOICEPAID_WRK";
 
-    private const string PendingSql = """
-        SELECT MOVV_SNSE_CLIO_COD, MOVV_SNSE_COD, MOVV_COD, MOVV_CLIO_COD,
-               NTFP_NUM, NTFP_NUM_SRI,
-               CASE WHEN NTFP_VAL_MOB > 0 THEN 'SERVICO' ELSE 'PRODUTO' END,
-               CLIO_NUM_CGC, NTFP_DAT_EMS
-          FROM MOV_SNS
-          JOIN NTF_PGM_OFN ON NFPO_MOVV_SNSE_CLIO_COD = MOVV_SNSE_CLIO_COD
-                          AND NFPO_MOVV_SNSE_COD = MOVV_SNSE_COD
-                          AND NFPO_MOVV_COD = MOVV_COD
-          JOIN ntf_ppa@lkdtma ON NTFP_NUM = NFPO_NUM_NTF
-          LEFT JOIN VW_CLIO ON CLIO_COD = MOVV_CLIO_COD
-          LEFT JOIN VIN_NTF_STS_PGM ON VNSP_MOVV_SNSE_CLIO_COD = MOVV_SNSE_CLIO_COD
-                                   AND VNSP_MOVV_SNSE_COD = MOVV_SNSE_COD
-                                   AND VNSP_MOVV_COD = MOVV_COD
-         WHERE MOVV_COD_STU = 4
-           AND MOVV_TIP = 1
-           AND MOVV_TMS_ATL BETWEEN SYSDATE - :hours / 24 AND SYSDATE
-           AND (VNSP_IND_EVO_RTR_BNC IS NULL OR VNSP_IND_EVO_RTR_BNC = 'N')
+    private const string QueryNotasPendentes = """
+        SELECT MOVV_SNSE_CLIO_COD, MOVV_SNSE_COD, MOVV_COD, MOVV_SNSE_CLIO_COD,
+              NTFP_NUM, NTFP_NUM_SRI,
+              CASE WHEN NTFP_VAL_MOB > 0 THEN 'SERVICO' ELSE 'PRODUTO' END,
+              LPAD(CLI_COD_CPF_CGC_BSE_NOO,8,0) || LPAD(ESTC_NUM_ORD_CGC_NOO,4,0) || LPAD(CLI_COD_CPF_CGC_DGC_NOO,2,0) AS CLIO_NUM_CGC, 
+              NTFP_DAT_EMS
+         FROM MOV_SNS
+         JOIN NTF_PGM_OFN ON NFPO_MOVV_SNSE_CLIO_COD = MOVV_SNSE_CLIO_COD
+                         AND NFPO_MOVV_SNSE_COD = MOVV_SNSE_COD
+                         AND NFPO_MOVV_COD = MOVV_COD
+         JOIN ntf_ppa@lkdtma ON NTFP_NUM = NFPO_NUM_NTF
+         LEFT JOIN VW_CLI ON CLIO_COD = MOVV_SNSE_CLIO_COD
+         LEFT JOIN VIN_NTF_STS_PGM ON VNSP_MOVV_SNSE_CLIO_COD = MOVV_SNSE_CLIO_COD
+                                  AND VNSP_MOVV_SNSE_COD = MOVV_SNSE_COD
+                                  AND VNSP_MOVV_COD = MOVV_COD
+        WHERE MOVV_COD_STU = 4
+          AND MOVV_TIP = 1
+          AND NTFP_DAT_EMS BETWEEN GREATEST(
+                TO_DATE('01/12/2026', 'DD/MM/YYYY'),
+                SYSDATE - (:hours / 24)
+            )
+            AND SYSDATE
+          AND (VNSP_IND_EVO_RTR_BNC IS NULL OR VNSP_IND_EVO_RTR_BNC = 'N')
         """;
 
-    private const string MarkSentSql = """
+    private const string QueryMarcarEnviado = """
         MERGE INTO VIN_NTF_STS_PGM t
         USING (SELECT :clio AS clio, :snse AS snse, :movv AS movv, :usr AS usr FROM dual) k
            ON (t.VNSP_MOVV_SNSE_CLIO_COD = k.clio AND t.VNSP_MOVV_SNSE_COD = k.snse AND t.VNSP_MOVV_COD = k.movv)
@@ -45,8 +50,9 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
         await using var connection = new OracleConnection(database.ConnectionString);
         await connection.OpenAsync(cancellationToken);
 
-        await using var command = new OracleCommand(PendingSql, connection) { BindByName = true };
+        await using var command = new OracleCommand(QueryNotasPendentes, connection) { BindByName = true };
         command.Parameters.Add("hours", options.Value.LookbackHours);
+
 
         var invoices = new List<PaidInvoice>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -70,7 +76,7 @@ public class InvoicePaidRepository(IOptions<DatabaseOptions> options) : IInvoice
         await using var connection = new OracleConnection(database.ConnectionString);
         await connection.OpenAsync(cancellationToken);
 
-        await using var command = new OracleCommand(MarkSentSql, connection) { BindByName = true };
+        await using var command = new OracleCommand(QueryMarcarEnviado, connection) { BindByName = true };
         command.Parameters.Add("clio", invoice.MovvSnseClioCod);
         command.Parameters.Add("snse", invoice.MovvSnseCod);
         command.Parameters.Add("movv", invoice.MovvCod);

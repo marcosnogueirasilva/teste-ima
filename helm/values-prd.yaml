@@ -3,8 +3,32 @@ env:
     ASPNETCORE_ENVIRONMENT: PRD
     DOTNET_ENVIRONMENT: PRD
   fromSecret: 
-    - envName: DatabaseOptions__ConnectionStrings
+    - envName: DatabaseOptions__ConnectionStrings__ORA51
       secret: secret-clm-invoicepaid-wrk
-      secretKey: CONNECTIONSTRING
+      secretKey: ORA51_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA52
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA52_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA53
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA53_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA54
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA54_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA55
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA55_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA56
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA56_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA57
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA57_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA58
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA58_CONNECTIONSTRING
+    - envName: DatabaseOptions__ConnectionStrings__ORA59
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: ORA59_CONNECTIONSTRING
 ingress:
   enabled: false

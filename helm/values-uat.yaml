@@ -3,9 +3,6 @@ env:
     ASPNETCORE_ENVIRONMENT: UAT
     DOTNET_ENVIRONMENT: UAT
   fromSecret: 
-    - envName: DatabaseOptions__ConnectionStrings__DTMA
-      secret: secret-clm-invoicepaid-wrk
-      secretKey: DTMA_CONNECTIONSTRING
     - envName: DatabaseOptions__ConnectionStrings__ORA51
       secret: secret-clm-invoicepaid-wrk
       secretKey: ORA51_CONNECTIONSTRING
