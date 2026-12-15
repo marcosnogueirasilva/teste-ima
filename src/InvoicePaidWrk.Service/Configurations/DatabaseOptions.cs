@@ -5,6 +5,8 @@ namespace InvoicePaidWrk.Service.Configurations;
 [ExcludeFromCodeCoverage]
 public sealed class DatabaseOptions
 {
+    public string? Password { get; set; }
+
     public int LookbackHours { get; set; } = 12;
 
     public Dictionary<string, string> ConnectionStrings { get; set; } = [];

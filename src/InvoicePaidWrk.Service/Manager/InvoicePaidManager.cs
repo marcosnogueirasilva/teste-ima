@@ -5,13 +5,19 @@ namespace InvoicePaidWrk.Service.Manager;
 
 public class InvoicePaidManager(ILogger logger, IInvoicePaidRepository repository, IAwsSqsClient awsSqsClient, IOptions<DatabaseOptions> options) : IInvoicePaidManager
 {
+    // password comes from the secret (DatabaseOptions__Password), never from appsettings
+    private string ComPassword(string connectionString) =>
+        string.IsNullOrEmpty(options.Value.Password)
+            ? connectionString
+            : new OracleConnectionStringBuilder(connectionString) { Password = options.Value.Password }.ConnectionString;
+
     public async Task Processar(CancellationToken cancellationToken)
     {
         var totalEnviadas = 0;
 
         foreach (var (name, connectionString) in options.Value.ConnectionStrings)
         {
-            var database = new OraDatabase(name, connectionString);
+            var database = new OraDatabase(name, ComPassword(connectionString));
             try
             {
                 logger.Trace("TNS: {Tns} ", OracleConfiguration.TnsAdmin);

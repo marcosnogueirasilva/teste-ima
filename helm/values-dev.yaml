@@ -2,7 +2,10 @@ env:
   plain:
     ASPNETCORE_ENVIRONMENT: DEV
     DOTNET_ENVIRONMENT: DEV
-  fromSecret: 
+  fromSecret:
+    - envName: DatabaseOptions__Password
+      secret: secret-clm-invoicepaid-wrk
+      secretKey: PASSWORD_CONNECTIONSTRING
     - envName: DatabaseOptions__ConnectionStrings__ORA51
       secret: secret-clm-invoicepaid-wrk
       secretKey: ORA51_CONNECTIONSTRING
