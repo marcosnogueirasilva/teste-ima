@@ -1,7 +1,2470 @@
-# Um bloco por alias, com o mesmo nome usado em "Data Source=" nos secrets. Exemplo:
-#
-# ORA56ACT =
-#   (DESCRIPTION =
-#     (ADDRESS = (PROTOCOL = TCP)(HOST = host-da-base)(PORT = 1521))
-#     (CONNECT_DATA = (SERVICE_NAME = nome_do_servico))
-#   )
+############################################
+##
+##         BANCOS DBCE
+##
+############################################
+##
+########## HDI #################
+cplfrotd =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = vlhidbr-dsvdb04)(PORT = 1636))
+    )
+    (CONNECT_DATA =
+      (SID = cplfrotd)
+    )
+  )
+
+cplautod =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = vlhidbr-dsvdb04)(PORT = 1635))
+    )
+    (CONNECT_DATA =
+      (SID = cplautod)
+    )
+  )
+
+DCMDBDSV = 
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dcmdbdsvoci)))
+
+
+
+DOCDBPRD =
+  (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-docdbprd.hdi-insurance.com.br)(PORT = 1597)))
+    (CONNECT_DATA=(SERVICE_NAME=docdbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-docdbprd.hdi-insurance.com.br)(PORT = 1597)))
+    (CONNECT_DATA=(SERVICE_NAME=docdbprd_failover))
+  )
+)
+
+ODMISPRD =
+  (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-odmisprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=odmisprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-odmisprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=odmisprd_failover))
+  )
+)
+
+OUDDBPRD =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02)(PORT = 1697))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcouddbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ouddbprd)
+    )
+  )
+
+CRG =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-crg.hdi-insurance.com.br)(PORT = 1801)))
+    (CONNECT_DATA=(SERVICE_NAME=crg_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-crg.hdi-insurance.com.br)(PORT = 1801)))
+    (CONNECT_DATA=(SERVICE_NAME=crg_failover))
+  )
+)
+
+
+CPR1 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-siga.hdi-insurance.com.br)(PORT = 1810))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-siga.hdi-insurance.com.br)(PORT = 1811)))
+    (CONNECT_DATA=(SERVICE_NAME=siga_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-siga.hdi-insurance.com.br)(PORT = 1810))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-siga.hdi-insurance.com.br)(PORT = 1811)))
+    (CONNECT_DATA=(SERVICE_NAME=siga_failover))
+  )
+)
+
+APIDBPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-apidbprd.hdi-insurance.com.br)(PORT=1690)))
+    (CONNECT_DATA=(SERVICE_NAME=apidbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-fl-apidbprd.hdi-insurance.com.br)(PORT=1690)))
+    (CONNECT_DATA=(SERVICE_NAME=apidbprd_failover))
+  )
+)
+
+SCDB =
+(DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-scdb.hdi-insurance.com.br)(PORT=1805))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-scdb.hdi-insurance.com.br)(PORT = 1806))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-scdb.hdi-insurance.com.br)(PORT = 1807))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-scdb.hdi-insurance.com.br)(PORT = 1808))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-scdb.hdi-insurance.com.br)(PORT = 1809)))
+    (CONNECT_DATA=(SERVICE_NAME=scdb_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-scdb.hdi-insurance.com.br)(PORT=1805))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-scdb.hdi-insurance.com.br)(PORT = 1806))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-scdb.hdi-insurance.com.br)(PORT = 1807))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-scdb.hdi-insurance.com.br)(PORT = 1808))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-scdb.hdi-insurance.com.br)(PORT = 1809)))
+    (CONNECT_DATA=(SERVICE_NAME=scdb_failover))
+  )
+)
+
+
+FINPE =
+(DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp) (HOST = db-aws-finpe.hdi-insurance.com.br) (PORT = 1589))
+      (ADDRESS = (PROTOCOL = tcp) (HOST = db-aws-finpe.hdi-insurance.com.br) (PORT = 1588)))
+    (CONNECT_DATA=(SERVICE_NAME=finpe_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp) (HOST = db-aws-fl-finpe.hdi-insurance.com.br) (PORT = 1589))
+      (ADDRESS = (PROTOCOL = tcp) (HOST = db-aws-fl-finpe.hdi-insurance.com.br) (PORT = 1588)))
+    (CONNECT_DATA=(SERVICE_NAME=finpe_failover))
+  )
+)
+
+PRODPRD =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex3)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex3)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex3)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=prodprdoci)
+        (UR=A)
+      )
+    )
+  )
+
+SERA =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-sera.hdi-insurance.com.br)(PORT = 1523)))
+    (CONNECT_DATA=(SERVICE_NAME=sera_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-sera.hdi-insurance.com.br)(PORT = 1523)))
+    (CONNECT_DATA=(SERVICE_NAME=sera_failover))
+  )
+)
+
+CRP =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-crp.hdi-insurance.com.br)(PORT = 1530)))
+    (CONNECT_DATA=(SERVICE_NAME=crp_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-crp.hdi-insurance.com.br)(PORT = 1530)))
+    (CONNECT_DATA=(SERVICE_NAME=crp_failover))
+  )
+)
+
+WG73 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-wg73.hdi-insurance.com.br)(PORT = 1536))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-wg73.hdi-insurance.com.br)(PORT = 1531)))
+    (CONNECT_DATA=(SERVICE_NAME=wg73_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-wg73.hdi-insurance.com.br)(PORT = 1536))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-wg73.hdi-insurance.com.br)(PORT = 1531)))
+    (CONNECT_DATA=(SERVICE_NAME=wg73_failover))
+  )
+)
+
+
+PRA =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=pra56oci)
+        (UR=A)
+      )
+    )
+  )
+
+PRA56 =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=pra56oci)
+        (UR=A)
+      )
+    )
+  )
+
+PRA8I =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=pra56oci)
+        (UR=A)
+      )
+    )
+  )
+
+CPNCPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-cpncprd.hdi-insurance.com.br)(PORT = 1693)))
+    (CONNECT_DATA=(SERVICE_NAME=cpncprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-cpncprd.hdi-insurance.com.br)(PORT = 1693)))
+    (CONNECT_DATA=(SERVICE_NAME=cpncprd_failover))
+  )
+)
+
+ESSBASE =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = tcp)(HOST = vlhipbr-sundb01)(PORT = 1585))
+    )
+    (CONNECT_DATA =
+      (SID = essbase)
+    )
+  )
+
+ODIDBPRD =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex2)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=odidbprdoci)
+        (UR=A)
+      )
+    )
+  )
+
+RMAN =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-rman.hdi-insurance.com.br)(PORT = 1596)))
+    (CONNECT_DATA=(SERVICE_NAME=rman_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-rman.hdi-insurance.com.br)(PORT = 1596)))
+    (CONNECT_DATA=(SERVICE_NAME=rman_failover))
+  )
+)
+
+CONTAB =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-contab.hdi-insurance.com.br)(PORT = 1671)))
+    (CONNECT_DATA=(SERVICE_NAME=contab_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-contab.hdi-insurance.com.br)(PORT = 1671)))
+    (CONNECT_DATA=(SERVICE_NAME=contab_failover))
+  )
+)
+
+AIX =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+)
+
+DWH =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+)
+
+AIXDWH =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+)
+
+DWHPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dwhprd.hdi-insurance.com.br)(PORT = 1581)))
+    (CONNECT_DATA=(SERVICE_NAME=dwhprd_failover))
+  )
+)
+
+RSVPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-rsvprd.hdi-insurance.com.br)(PORT = 1593)))
+    (CONNECT_DATA=(SERVICE_NAME=rsvprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-rsvprd.hdi-insurance.com.br)(PORT = 1593)))
+    (CONNECT_DATA=(SERVICE_NAME=rsvprd_failover))
+  )
+)
+
+ORA51 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora51.hdi-insurance.com.br)(PORT = 1551)))
+    (CONNECT_DATA=(SERVICE_NAME=ora51_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora51.hdi-insurance.com.br)(PORT = 1551)))
+    (CONNECT_DATA=(SERVICE_NAME=ora51_failover))
+  )
+)
+
+ORA51TESTE =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br-1) (PORT = 1551)))
+    (CONNECT_DATA=(SERVICE_NAME=ora51_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1551)))
+    (CONNECT_DATA=(SERVICE_NAME=ora51_failover))
+  )
+)
+
+ORA52 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora52.hdi-insurance.com.br)(PORT = 1552)))
+    (CONNECT_DATA=(SERVICE_NAME=ora52_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora52.hdi-insurance.com.br)(PORT = 1552)))
+    (CONNECT_DATA=(SERVICE_NAME=ora52_failover))
+  )
+)
+
+ORA53 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora53.hdi-insurance.com.br)(PORT = 1553)))
+    (CONNECT_DATA=(SERVICE_NAME=ora53_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora53.hdi-insurance.com.br)(PORT = 1553)))
+    (CONNECT_DATA=(SERVICE_NAME=ora53_failover))
+  )
+)
+
+ORA54 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora54.hdi-insurance.com.br)(PORT = 1554)))
+    (CONNECT_DATA=(SERVICE_NAME=ora54_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora54.hdi-insurance.com.br)(PORT = 1554)))
+    (CONNECT_DATA=(SERVICE_NAME=ora54_failover))
+  )
+)
+
+ORA55 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora55.hdi-insurance.com.br)(PORT = 1555)))
+    (CONNECT_DATA=(SERVICE_NAME=ora55_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora55.hdi-insurance.com.br)(PORT = 1555)))
+    (CONNECT_DATA=(SERVICE_NAME=ora55_failover))
+  )
+)
+
+ORA56 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora56.hdi-insurance.com.br)(PORT = 1556)))
+    (CONNECT_DATA=(SERVICE_NAME=ora56_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora56.hdi-insurance.com.br)(PORT = 1556)))
+    (CONNECT_DATA=(SERVICE_NAME=ora56_failover))
+  )
+)
+
+ORA57 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora57.hdi-insurance.com.br)(PORT = 1557)))
+    (CONNECT_DATA=(SERVICE_NAME=ora57_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora57.hdi-insurance.com.br)(PORT = 1557)))
+    (CONNECT_DATA=(SERVICE_NAME=ora57_failover))
+  )
+)
+
+ORA58 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora58.hdi-insurance.com.br)(PORT = 1558)))
+    (CONNECT_DATA=(SERVICE_NAME=ora58_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora58.hdi-insurance.com.br)(PORT = 1558)))
+    (CONNECT_DATA=(SERVICE_NAME=ora58_failover))
+  )
+)
+
+ORA59 =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ora59.hdi-insurance.com.br)(PORT = 1559)))
+    (CONNECT_DATA=(SERVICE_NAME=ora59_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ora59.hdi-insurance.com.br)(PORT = 1559)))
+    (CONNECT_DATA=(SERVICE_NAME=ora59_failover))
+  )
+)
+
+FIN =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fin.hdi-insurance.com.br)(PORT = 1529))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fin.hdi-insurance.com.br)(PORT = 1524)))
+    (CONNECT_DATA=(SERVICE_NAME=fin_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-fin.hdi-insurance.com.br)(PORT = 1529))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-fin.hdi-insurance.com.br)(PORT = 1524)))
+    (CONNECT_DATA=(SERVICE_NAME=fin_failover))
+  )
+)
+
+AFFY =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-affy.hdi-insurance.com.br)(PORT = 1570))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-affy.hdi-insurance.com.br)(PORT = 1569))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-affy.hdi-insurance.com.br)(PORT = 1566))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-affy.hdi-insurance.com.br)(PORT = 1561)))
+    (CONNECT_DATA=(SERVICE_NAME=affy_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-affy.hdi-insurance.com.br)(PORT = 1570))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-affy.hdi-insurance.com.br)(PORT = 1569))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-affy.hdi-insurance.com.br)(PORT = 1566))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-affy.hdi-insurance.com.br)(PORT = 1561)))
+    (CONNECT_DATA=(SERVICE_NAME=affy_failover))
+  )
+)
+
+DTM =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-dtm.hdi-insurance.com.br)(PORT = 1527))
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-dtm.hdi-insurance.com.br)(PORT = 1529)))
+    (CONNECT_DATA=(SERVICE_NAME=dtm_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-fl-dtm.hdi-insurance.com.br)(PORT = 1527))
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-fl-dtm.hdi-insurance.com.br)(PORT = 1529)))
+    (CONNECT_DATA=(SERVICE_NAME=dtm_failover))
+  )
+)
+
+DTMA =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dtma.hdi-insurance.com.br)(PORT = 1803))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dtma.hdi-insurance.com.br)(PORT = 1804))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dtma.hdi-insurance.com.br)(PORT = 1888)))
+    (CONNECT_DATA=(SERVICE_NAME=dtma_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dtma.hdi-insurance.com.br)(PORT = 1803))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dtma.hdi-insurance.com.br)(PORT = 1804))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dtma.hdi-insurance.com.br)(PORT = 1888)))
+    (CONNECT_DATA=(SERVICE_NAME=dtma_failover))
+  )
+)
+
+ACLDBPRD_XDB-AWS-FL=
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVER = SHARED)(SERVICE_NAME=acldbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVER = SHARED)(SERVICE_NAME=acldbprd_failover))
+  )
+)
+
+ACLDBPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=acldbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=acldbprd_failover))
+  )
+)
+
+SIGA =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-siga.hdi-insurance.com.br)(PORT = 1810))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-siga.hdi-insurance.com.br)(PORT = 1811)))
+    (CONNECT_DATA=(SERVICE_NAME=siga_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-siga.hdi-insurance.com.br)(PORT = 1810))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-siga.hdi-insurance.com.br)(PORT = 1811)))
+    (CONNECT_DATA=(SERVICE_NAME=siga_failover))
+  )
+)
+
+DBRH =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=dbrhoci)
+        (UR=A)
+      )
+    )
+  )
+
+HISIGA =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex2)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=hisigaoci)
+        (UR=A)
+      )
+    )
+  )
+
+OWBPRD =
+(DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-owbprd.hdi-insurance.com.br)(PORT = 1565)))
+    (CONNECT_DATA=(SERVICE_NAME=owbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-owbprd.hdi-insurance.com.br)(PORT = 1565)))
+    (CONNECT_DATA=(SERVICE_NAME=owbprd_failover))
+  )
+)
+
+DTAUTO =
+(DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-dtauto.hdi-insurance.com.br)(PORT = 1539))
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-dtauto.hdi-insurance.com.br)(PORT = 1526)))
+    (CONNECT_DATA=(SERVICE_NAME=dtauto_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-fl-dtauto.hdi-insurance.com.br)(PORT = 1539))
+      (ADDRESS = (PROTOCOL = tcp)(HOST = db-aws-fl-dtauto.hdi-insurance.com.br)(PORT = 1526)))
+    (CONNECT_DATA=(SERVICE_NAME=dtauto_failover))
+  )
+)
+
+ONBASE =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-onbase.hdi-insurance.com.br)(PORT=1769)))
+    (CONNECT_DATA=(SERVICE_NAME=onbase_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-fl-onbase.hdi-insurance.com.br)(PORT=1769)))
+    (CONNECT_DATA=(SERVICE_NAME=onbase_failover))
+  )
+)
+
+SFDB =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-sfdb.hdi-insurance.com.br)(PORT=1774)))
+    (CONNECT_DATA=(SERVICE_NAME=sfdb_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-fl-sfdb.hdi-insurance.com.br)(PORT=1774)))
+    (CONNECT_DATA=(SERVICE_NAME=sfdb_failover))
+  )
+)
+
+ODC89PRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-odc89prd.hdi-insurance.com.br)(PORT=1786)))
+    (CONNECT_DATA=(SERVICE_NAME=odc89prd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=db-aws-fl-odc89prd.hdi-insurance.com.br)(PORT=1786)))
+    (CONNECT_DATA=(SERVICE_NAME=odc89prd_failover))
+  )
+)
+
+ODM89PRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-odm89prd.hdi-insurance.com.br)(PORT = 1787)))
+    (CONNECT_DATA=(SERVICE_NAME=odm89prd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-odm89prd.hdi-insurance.com.br)(PORT = 1787)))
+    (CONNECT_DATA=(SERVICE_NAME=odm89prd_failover))
+  )
+)
+
+SOADBCRP =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-soadbcrp.hdi-insurance.com.br)(PORT = 1785)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbcrp_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-soadbcrp.hdi-insurance.com.br)(PORT = 1785)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbcrp_failover))
+  )
+)
+
+SOADBSIN =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-soadbsin.hdi-insurance.com.br)(PORT = 1784)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbsin_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-soadbsin.hdi-insurance.com.br)(PORT = 1784)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbsin_failover))
+  )
+)
+
+CTUPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-ctuprd.hdi-insurance.com.br)(PORT = 1571)))
+    (CONNECT_DATA=(SERVICE_NAME=ctuprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-ctuprd.hdi-insurance.com.br)(PORT = 1571)))
+    (CONNECT_DATA=(SERVICE_NAME=ctuprd_failover))
+  )
+)
+
+SOADBCPL =
+  (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-soadbcpl.hdi-insurance.com.br)(PORT = 1574)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbcpl_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=(ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-soadbcpl.hdi-insurance.com.br)(PORT = 1574)))
+    (CONNECT_DATA=(SERVICE_NAME=soadbcpl_failover))
+  )
+)
+
+##CRGDG=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sunap01)(PORT = 1801)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = CRG.world)))
+##CRGDG=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sunap01)(PORT = 1801)) (CONNECT_DATA = (SERVER = DEDICATED) (SID = crg)))
+##CRGFL=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sunap01-fl.hdi-insurance.com.br)(PORT = 1801)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = CRG.world)))
+CRGFL=(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sunap01-fl.hdi-insurance.com.br)(PORT = 1801)) (CONNECT_DATA = (SERVER = DEDICATED) (SID = crg)))
+
+LISTENER_CRG =
+  (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-crg.hdi-insurance.com.br)(PORT = 1801))
+
+###################AMBIENTE DE ACEITE#########################################
+OUDDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=10.70.0.41)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ouddbactoci)))
+
+SOADBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=10.70.0.41)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=soadbactoci)))
+
+ODM89ACT =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhiubr-aixdb03.hdi-insurance.com.br)(PORT = 1574))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodm89act))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odm89act)
+    )
+  )
+
+ESSDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=10.70.0.41)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=essdbactoci)))
+
+CRPDEV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crpactoci)))
+
+ORA56DEV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ora56actoci)))
+
+51PEACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=peact51oci)))
+
+CRPACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crpactoci)))
+
+DBRHACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dbrhactoci)))
+
+FINPEACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=finpeactoci)))
+
+ORA56ACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ora56actoci)))
+
+ORA59ACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ora59actoci)))
+
+ACLDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=acldbactoci)))
+
+CTUACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ctuactoci)))
+
+OWBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=owbactoci)))
+
+CPNCACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=cpncactoci)))
+
+DCMDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dcmdbactoci)))
+
+RSVACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=rsvactoci)))
+
+APIDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=apidbactoci)))
+
+PRA56ACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=pra56actoci)))
+
+ODM81ACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=odm81actoci)))
+
+CPLAUTOH =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=cplautohoci)))
+
+#########################AMBIENTE DESENVOLVIMENTO#################################
+
+ODMISDSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1699))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodmisdsv))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odmisdsv)
+    )
+  )
+
+AFFYDSV = 
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=affydsvoci)))
+
+51PEDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=pedsv51oci)))
+
+ODM89DSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1698))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodm89dsv))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odm89dsv)
+    )
+  )
+
+CRGDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crgdsvoci)))
+
+PRODDSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1591))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = proddsv)
+    )
+  )
+
+ORA59DSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ora59dsvoci)))
+
+ORA56DSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ora56dsvoci)))
+
+ESSDSV = 
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=essdsvoci)))
+ 
+
+DTMADSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmadsvoci)))
+
+DOCDBDSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(PORT = 1587)(HOST = 10.144.0.88))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = docdbdsv)
+    )
+  )
+
+CRPPEDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crppedsvoci)))
+
+ACLDBDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=acldbdsvoci)))
+
+WG73DSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=wg73dsvoci)))
+
+
+soadbdsv =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1592))
+    )
+    (CONNECT_DATA =
+      (SID = soadbdsv)
+    )
+  )
+
+SERATST =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=seradsvoci)))
+
+SERADSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=seradsvoci)))
+
+DBRHDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dbrhdsvoci)))
+
+CRPDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crpdsvoci)))
+
+
+SCDBDSV = 
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=scdbdsvoci)))
+
+SBDBA =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1549))
+    )
+    (CONNECT_DATA =
+      (SID = scdbdsv)
+    )
+  )
+
+DWHDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dwhdsvoci)))
+
+FINPEDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=finpedsvoci)))
+
+SIGADSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=sigadsvoci)))
+
+FINDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=findsvoci)))
+
+ptfcdsv =
+(DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1531))) (CONNECT_DATA = (SID = ptfcdsv)))
+
+owbdsv =
+ (DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(PORT = 1514)(HOST = 10.144.0.88)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = owbdsv)))
+
+odmdsv =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1536))
+    )
+    (CONNECT_DATA =
+      (SID = odmdsv)
+    )
+  )
+
+CTUDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ctudsvoci)))
+
+CPNCDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=cpncdsvoci)))
+
+soadbdsv-utf8 =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1545))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = soadbdsv)
+    )
+  )
+
+APIDBDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=apidbdsvoci)))
+
+SOADBTST =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1781))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = soadbtst)
+    )
+  )
+
+RMAN12C =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=rman12coci)))
+
+ONBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=10.70.0.41)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=onbactoci)))
+
+################## ASM MONITORING ####################################
+ASM_AIXDB03 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb03.hdi-insurance.com.br)(PORT = 1574))
+    )
+    (CONNECT_DATA =
+      (SID = soadbcpl)
+      (SERVER = DEDICATED)
+    )
+  )
+
+ASM_AIXDB03_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb03.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+  )
+
+ASM_AIXDB02 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ ) 
+
+ASM_AIXDB02_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB02 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB02_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB01 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB01_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB02_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br-fl)(PORT = 1596))
+    )
+    (CONNECT_DATA =
+      (SID = rman)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB03 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1805))
+    )
+    (CONNECT_DATA =
+      (SID = scdb)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB03_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB04 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb04.hdi-insurance.com.br)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+ASM_SUNDB04_FL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb04.hdi-insurance.com.br-fl)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SID = +ASM)
+      (SERVER = DEDICATED)
+    )
+ )
+
+DLPPRD =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex3)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex3)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex3)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=dlpprdoci)
+        (UR=A)
+      )
+    )
+  )
+
+DBRHPPR =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dbrhpproci)))
+
+SOADBUPG =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=10.70.0.41)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=soadbupgoci)))
+
+ODMISACT =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhiubr-db2db01.hdi-insurance.com.br)(PORT = 1698))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodmisact))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ODMISACT)
+    )
+  )
+
+PTFCPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=acldbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-acldbprd.hdi-insurance.com.br)(PORT = 1698)))
+    (CONNECT_DATA=(SERVICE_NAME=acldbprd_failover))
+  )
+)
+
+DCMDBPRD =
+ (DESCRIPTION_LIST=
+  (LOAD_BALANCE=off)
+  (FAILOVER=on)
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-dcmdbprd.hdi-insurance.com.br)(PORT = 1584)))
+    (CONNECT_DATA=(SERVICE_NAME=dcmdbprd_failover))
+  )
+  (DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)
+    (ADDRESS_LIST=
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-aws-fl-dcmdbprd.hdi-insurance.com.br)(PORT = 1584)))
+    (CONNECT_DATA=(SERVICE_NAME=dcmdbprd_failover))
+  )
+)
+
+RSVDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=rsvdsvoci)))
+
+DTMPEDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpedsvoci)))
+
+DTMAPEDSV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-dsv.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpedsvoci)))
+
+ODC81PRD =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex2)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=odc81prdoci)
+        (UR=A)
+      )
+    )
+  )
+
+RSVOPIN =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=rsvopinoci)
+        (UR=A)
+      )
+    )
+  )
+
+ODM81PRD =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex1)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex1)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=odm81prdoci)
+        (UR=A)
+      )
+    )
+  )
+
+CTUPRDFL2 =
+  (DESCRIPTION =
+    (SDU = 65535)
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb03.hdi-insurance.com.br-1.hdi-insurance.com.br)(PORT = 1571)
+      (SEND_BUF_SIZE=16384)
+      (RECV_BUF_SIZE=16384))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = ctuprd)))
+
+RMAN19C =
+  (DESCRIPTION_LIST =
+    (FAILOVER=ON)
+    (DESCRIPTION =
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan1-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan2-ex2)(PORT=1921))
+      (ADDRESS=(PROTOCOL=TCP)(HOST=exadata-scan3-ex2)(PORT=1921))
+      (CONNECT_DATA=
+        (SERVER=DEDICATED)
+        (SERVICE_NAME=rman19coci)
+        (UR=A)
+      )
+    )
+  )
+
+ORA56DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1556))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora56))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora56)
+    )
+  )
+
+PRA56DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1999))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcpra56))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = pra56)
+    )
+  )
+
+ESSBASEDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1585))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcessbase))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = essbase)
+    )
+  )
+
+PRODPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1595))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcprodprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = prodprd)
+    )
+  )
+
+DTAUTODG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1539))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdtauto))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dtauto)
+    )
+  )
+
+DWHPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1581))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdwhprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dwhprd)
+    )
+  )
+
+CPNCPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1693))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcpncprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = cpncprd)
+    )
+  )
+
+APIDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1690))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcapidbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = apidbprd)
+    )
+  )
+
+DBRHDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1591))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdbrh))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dbrh)
+    )
+  )
+
+OWBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1565))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcowbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = owbprd)
+    )
+  )
+
+OUDDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1697))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcouddbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ouddbprd)
+    )
+  )
+
+ACLDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1698))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipacldbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = acldbprd)
+    )
+  )
+
+DCMDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1584))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdcmdbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dcmdbprd)
+    )
+  )
+
+HISIGADG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1522))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipchisiga))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = hisiga)
+    )
+  )
+
+AFFYDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1570))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1569))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1566))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1561))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcaffy))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = affy)
+    )
+  )
+
+RSVPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1593))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcrsvprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = rsvprd)
+    )
+  )
+
+ODIDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1586))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodidbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odidbprd)
+    )
+  )
+
+SIGADG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1810))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1811))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcsiga))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = siga)
+    )
+  )
+
+SOADBCRPDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1785))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcsoadbcrp))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = soadbcrp)
+    )
+  )
+
+ONBASEDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1769))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipconbase))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = onbase)
+    )
+  )
+
+SOADBSINDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1784))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcsoadbsin))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = soadbsin)
+    )
+  )
+
+WG73DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1536))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcwg73))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = wg73)
+    )
+  )
+
+DWHPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1581))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdwhprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dwhprd)
+    )
+  )
+
+DTMDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1527))
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb02.hdi-insurance.com.br)(PORT = 1529))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdtm))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dtm)
+    )
+  )
+
+SERADG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1523))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcsera))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = sera)
+    )
+  )
+
+ORA52DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1552))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora52))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora52)
+    )
+  )
+
+SOADBCPLDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb03.hdi-insurance.com.br)(PORT = 1574))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcsoadbcpl))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = soadbcpl)
+    )
+  )
+
+FINDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1524))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcfin))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = fin)
+    )
+  )
+
+FINPEDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1589))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcfinpe))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = finpe)
+    )
+  )
+
+DCMDBPRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1584))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdcmdbprd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dcmdbprd)
+    )
+  )
+
+ORA57DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1557))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora57))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora57)
+    )
+  )
+
+ORA51DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1551))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora51))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora51)
+    )
+  )
+
+ORA53DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1553))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora53))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora53)
+    )
+  )
+
+ORA56DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1556))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora56))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora56)
+    )
+  )
+
+ORA59DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1559))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora59))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora59)
+    )
+  )
+
+DTMADG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1803))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcdtma))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = dtma)
+    )
+  )
+
+ORA54DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1554))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora54))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora54)
+    )
+  )
+
+CRPDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1530))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipccrp))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = crp)
+    )
+  )
+
+ORA51DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1551))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora51))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora51)
+    )
+  )
+
+ORA52DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1552))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora52))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora52)
+    )
+  )
+
+ORA55DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb01.hdi-insurance.com.br)(PORT = 1555))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora55))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora55)
+    )
+  )
+
+ORA58DG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1558))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcora58))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ora58)
+    )
+  )
+
+SCDBDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb03.hdi-insurance.com.br)(PORT = 1805))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcscdb))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = scdb)
+    )
+  )
+
+CRGDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sunap01-fl.hdi-insurance.com.br)(PORT = 1801))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipccrg))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = crg)
+    )
+  )
+
+CTUPRDFL2 =
+  (DESCRIPTION =
+    (SDU = 65535)
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-aixdb03.hdi-insurance.com.br-1.hdi-insurance.com.br)(PORT = 1571)
+      (SEND_BUF_SIZE=16384)
+      (RECV_BUF_SIZE=16384))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = ctuprd)))
+
+RMANDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1596))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcrman))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = rman)
+    )
+  )
+
+ODM81PRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1789))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodm81prddg))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odm81prd)
+    )
+  )
+
+ODC81PRDDG =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = vlhipbr-sundb02.hdi-insurance.com.br)(PORT = 1788))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodc81prd))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odc81prd)
+    )
+  )
+
+ODM81DSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1700))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcodm81dsv))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = odm81dsv)
+    )
+  )
+
+OUDDSV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1697))
+    (ADDRESS = (PROTOCOL = IPC)(key = ipcouddsv))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SID = ouddsv)
+    )
+  )
+
+soadbdsv =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.144.0.88)(PORT = 1545))
+    )
+    (CONNECT_DATA =
+      (SID = soadbdsv)
+    )
+  )
+
+AFFYACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=affyactoci)))
+
+AFFYDEV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=affyactoci)))
+
+SIGAACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=sigaactoci)))
+
+SIGADEV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=sigaactoci)))
+
+PTFCACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=ptfcactoci)))
+
+CRGACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=crgactoci)))
+
+SCDBACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=scdbactoci)))
+
+SCDBTST =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=scdbactoci)))
+
+DWHACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dwhactoci)))
+
+WG73ACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=wg73actoci)))
+
+SERAACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=seraactoci)))
+
+FINACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=finactoci)))
+
+DTMAPEACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpeactoci)))
+
+DTMPEACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpeactoci)))
+
+DTMAACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpeactoci)))
+
+DTMADEV =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpeactoci)))
+
+DTMACT =
+   (DESCRIPTION=
+     (ADDRESS=
+       (PROTOCOL=TCP)
+       (HOST=oci-db-act.hdi-insurance.com.br)
+       (PORT=1921))
+     (CONNECT_DATA=
+       (SERVER=DEDICATED)
+       (SERVICE_NAME=dtmpeactoci)))
